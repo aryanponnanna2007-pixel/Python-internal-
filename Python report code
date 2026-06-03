@@ -1,0 +1,223 @@
+# Smart Campus Information System
+# Final Integrated Program
+
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# -----------------------------------
+# Student Registration & Grade Evaluation
+# -----------------------------------
+
+name = input("Enter Student Name: ")
+
+try:
+    marks = int(input("Enter Student Marks: "))
+except ValueError:
+    print("Please enter numbers only")
+    exit()
+
+if marks >= 90:
+    grade = "A"
+elif marks >= 75:
+    grade = "B"
+elif marks >= 60:
+    grade = "C"
+elif marks >= 40:
+    grade = "D"
+else:
+    grade = "F"
+
+print("\nStudent Details")
+print("Name :", name)
+print("Marks :", marks)
+print("Grade :", grade)
+
+
+# -----------------------------------
+# Course Enrollment Management
+# -----------------------------------
+
+courses = []
+
+print("\nEnter 3 Courses")
+
+for i in range(3):
+    course = input("Enter Course Name: ")
+    courses.append(course)
+
+print("\nEnrolled Courses:")
+
+for c in courses:
+    print("-", c)
+
+
+# -----------------------------------
+# Student Record Storage
+# -----------------------------------
+
+student = {
+
+    "Name": name,
+    "Marks": marks,
+    "Grade": grade,
+    "Courses": courses
+
+}
+
+print("\nStudent Record")
+print(student)
+
+
+# -----------------------------------
+# Searching and Sorting Student Data
+# -----------------------------------
+
+student_ids = [105,101,108,102,110]
+
+student_ids.sort()
+
+print("\nSorted Student IDs")
+print(student_ids)
+
+try:
+
+    search = int(input("\nEnter Student ID to Search: "))
+
+    if search in student_ids:
+        print("Student ID Found")
+    else:
+        print("Student ID Not Found")
+
+except ValueError:
+
+    print("Enter numbers only")
+
+
+# -----------------------------------
+# Fee Calculation using Function
+# -----------------------------------
+
+print("\nEnter Fee Details")
+
+try:
+
+    tuition = float(input("Enter Tuition Fee: "))
+    hostel = float(input("Enter Hostel Fee: "))
+    transport = float(input("Enter Transport Fee: "))
+
+except ValueError:
+
+    print("Enter valid fee amount")
+    exit()
+
+
+def calculate_fee(tuition, hostel, transport):
+
+    total = tuition + hostel + transport
+    return total
+
+
+total_fee = calculate_fee(
+                tuition,
+                hostel,
+                transport
+            )
+
+print("\nFee Details")
+print("Tuition Fee :", tuition)
+print("Hostel Fee :", hostel)
+print("Transport Fee :", transport)
+print("Total Fee :", total_fee)
+
+
+# -----------------------------------
+# File Based Academic Record Management
+# -----------------------------------
+
+with open("student_record.txt", "w") as file:
+
+    file.write("===================================================\n")
+    file.write("Name\tMarks\tGrade\tTotal Fee\tCourses\n")
+    file.write("===================================================\n")
+
+    file.write(
+        f"{name}\t{marks}\t{grade}\t{total_fee}\t{' '.join(courses)}"
+    )
+
+print("\nData stored successfully")
+
+
+# Read File
+
+with open("student_record.txt", "r") as file:
+
+    print("\nStored Data\n")
+    print(file.read())
+
+
+# -----------------------------------
+# Directory Scanning with Exception Handling
+# -----------------------------------
+
+print("\nFiles in Current Directory")
+
+try:
+
+    files = os.listdir(".")
+
+    for f in files:
+        print(f)
+
+except Exception as e:
+
+    print("Error:", e)
+
+
+# -----------------------------------
+# Student Performance Analytics
+# -----------------------------------
+
+print("\nEnter Marks for 1 Student")
+
+math = int(input("Enter Math Marks: "))
+science = int(input("Enter Science Marks: "))
+english = int(input("Enter English Marks: "))
+
+data = {
+    "Math": [math],
+    "Science": [science],
+    "English": [english]
+}
+
+df = pd.DataFrame(data)
+
+print("\nPerformance Data")
+print(df)
+
+scores = df.to_numpy()
+
+average = np.mean(scores, axis=0)
+
+print("\nMarks Obtained")
+
+for i in range(len(average)):
+    print(df.columns[i], ":", round(average[i], 2))
+
+subjects = ["Math", "Science", "English"]
+
+plt.bar(subjects, average)
+
+plt.title("Student Subject Scores")
+plt.xlabel("Subjects")
+plt.ylabel("Marks")
+
+plt.show()
+
+
+# -----------------------------------
+# End Program
+# -----------------------------------
+
+print("\nSmart Campus Information System Completed")
